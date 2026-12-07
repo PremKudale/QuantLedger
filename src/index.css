@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #181615;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #ffffff;
+    color: #181615;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+.arch-card {
+  background: #ffffff;
+  border: 1px solid #e7e8ec;
+  box-shadow: 0 2px 16px rgba(24, 22, 21, 0.035);
+}
+
+.arch-surface {
+  background: #f5f6f8;
+  border: 1px solid #eceef2;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom crisp scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f6f8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d2d4dc;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5400;
+}
+
+/* Ticker tape animation */
+@keyframes ticker-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-marquee 42s linear infinite;
+}
+
+.ticker-container:hover .ticker-track,
+.ticker-track.paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
